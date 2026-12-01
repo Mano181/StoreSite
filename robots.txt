@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://esanelectrical.boseelectrical-karaikal.workers.dev/sitemap.xml
+Sitemap: https://esanelectrical.in/sitemap.xml
