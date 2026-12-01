@@ -271,9 +271,11 @@ ORG = {
     "geo": {"@type": "GeoCoordinates", "latitude": 10.932017, "longitude": 79.830166},
     "areaServed": [{"@type": "AdministrativeArea", "name": "Puducherry, India"}, {"@type": "AdministrativeArea", "name": "Tamil Nadu, India"}],
     "address": {"@type": "PostalAddress", "streetAddress": "43/1, South Street, Jipmer Road, near Nilgiris supermarket", "addressLocality": "Karaikal", "addressRegion": "Puducherry", "postalCode": "609602", "addressCountry": "IN"},
-    "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": n}}
-                   for n in ("Ceiling fans, exhaust fans, table and pedestal fans",
-                             "Electrical wires and cables", "LED lighting", "MCB and switchgear", "Water heaters")],
+    # Prices are on request, so these are not Product/Offer items (Google would require offers, review or aggregateRating).
+    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Wholesale product range",
+                        "itemListElement": [{"@type": "OfferCatalog", "name": n}
+                                            for n in ("Ceiling fans, exhaust fans, table and pedestal fans",
+                                                      "Electrical wires and cables", "LED lighting", "MCB and switchgear", "Water heaters")]},
 }
 
 # ── Product card → PDF mapping: "card label - brand" slug → release PDF URL ──
@@ -456,11 +458,13 @@ def category_page(key):
     label = c["h1"].replace("&amp;", "&")
     products = []
     for i, (_g, card_label, br, img, _combined) in enumerate(brand_cards(key)):
-        prod = {"@type": "Product", "name": html.unescape(f"{card_label} - {br}"), "category": c["label"],
-                "brand": {"@type": "Brand", "name": br}}
-        if img and DOMAIN:
-            prod["image"] = f"{DOMAIN}/{img}"
-        products.append({"@type": "ListItem", "position": i + 1, "item": prod})
+        # Plain ListItems (name + catalogue link): these are not Products with prices, so no Product schema.
+        name = html.unescape(f"{card_label} - {br}")
+        entry = {"@type": "ListItem", "position": i + 1, "name": name}
+        pdf = CARD_PDFS.get(re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"))
+        if pdf and DOMAIN:
+            entry["url"] = f"{DOMAIN}/{pdf}"
+        products.append(entry)
     ld = [
         {"@context": "https://schema.org", "@type": "ItemList", "name": label, "itemListElement": products},
     ]
