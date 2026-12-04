@@ -1,4 +1,4 @@
-import json, html, pathlib, re
+import json, html, pathlib, re, hashlib
 from urllib.parse import quote
 
 """Regenerates the site's HTML pages (and sitemap/robots/llms.txt once DOMAIN is set).
@@ -90,28 +90,31 @@ SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 
 
 def pic(src, alt, sizes="100vw", cls="", eager=False, w=None, h=None):
-    """<picture> with WebP at 640w and full width (made next to the original on first build; needs Pillow), JPEG/PNG fallback."""
+    """<picture> with AVIF + WebP at 640w, 800w and full width (made next to the original on first build; needs Pillow), JPEG/PNG fallback."""
     try:
         from PIL import Image
     except ImportError:
         return f'<img src="{src}" alt="{alt}" loading="lazy"/>'
-    f = OUT / src
-    base = f.with_suffix("")
-    im = Image.open(f)
+    im = Image.open(OUT / src)
     iw, ih = im.size
-    small = base.parent / (base.name + "-640.webp")
-    full = base.parent / (base.name + ".webp")
-    for dest, width in ((small, 640), (full, iw)):
-        if not dest.exists():
-            r = im.convert("RGB") if im.mode not in ("RGB", "RGBA") else im
-            if width < iw:
-                r = r.resize((width, round(ih * width / iw)), Image.LANCZOS)
-            r.save(dest, "WEBP", quality=80, method=6)
     stem = src.rsplit(".", 1)[0]
+    widths = [x for x in (640, 800) if x < iw] + [iw]
+    r0 = im.convert("RGB") if im.mode not in ("RGB", "RGBA") else im
+    srcsets = {}
+    for ext, opts in (("avif", dict(quality=55, speed=6)), ("webp", dict(quality=80, method=6))):
+        parts = []
+        for wd in widths:
+            rel = f"{stem}.{ext}" if wd == iw else f"{stem}-{wd}.{ext}"
+            dest = OUT / rel
+            if not dest.exists():
+                r = r0.resize((wd, round(ih * wd / iw)), Image.LANCZOS) if wd < iw else r0
+                r.save(dest, ext.upper(), **opts)
+            parts.append(f"{rel} {wd}w")
+        srcsets[ext] = ", ".join(parts)
     c = f' class="{cls}"' if cls else ""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    sw = min(640, iw)
-    return (f'<picture><source type="image/webp" srcset="{stem}-640.webp {sw}w, {stem}.webp {iw}w" sizes="{sizes}">'
+    return (f'<picture><source type="image/avif" srcset="{srcsets["avif"]}" sizes="{sizes}">'
+            f'<source type="image/webp" srcset="{srcsets["webp"]}" sizes="{sizes}">'
             f'<img src="{src}" alt="{alt}" width="{w or iw}" height="{h or ih}" {load} decoding="async"{c}></picture>')
 
 
@@ -148,7 +151,7 @@ def head(title, desc, path, jsonld=None, noindex=False, og_image=None):
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"/>
   <link rel="shortcut icon" href="favicon.ico"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-  <link rel="stylesheet" href="fonts/fonts.css"/>
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="css/style.css"/>{ld}
 </head>
 <body>
@@ -518,15 +521,15 @@ def cat_cards(h="h3", exclude=()):
 
 def video_grid():
     """Featured product cards: video on top, text below.
-    Automatically includes <source> when videos/<key>.mp4 exists next to build_pages.py's output dir."""
+    Automatically includes <source> when videos/<key>-720.mp4 exists next to build_pages.py's output dir."""
     out = ""
     for k, c in CATS.items():
         label = c["label"].replace("&", "&amp;")
         sizes = "(max-width:1024px) 50vw, 25vw"
-        if (OUT / f"videos/{k}.mp4").exists():
+        if (OUT / f"videos/{k}-720.mp4").exists():
             poster = f"images/stock/{k}-video-poster.webp"
             media = f'''<video poster="{poster}" muted loop playsinline preload="none" aria-hidden="true">
-            <source src="videos/{k}.mp4" type="video/mp4">
+            <source src="videos/{k}-720.mp4" type="video/mp4">
           </video>'''
         else:
             media = pic(c["img"], "", sizes)
@@ -930,8 +933,11 @@ files = {"index.html": index_page(), "products/index.html": products_page(),
 for k, c in CATS.items():
     files[c["file"]] = category_page(k)
 def finalize(s):
-    """Pages live in subfolders, so use root-absolute asset paths and clean-URL page links."""
+    """Pages live in subfolders, so use root-absolute asset paths and clean-URL page links.
+    css/js get a content-hash ?v= so _headers can cache them for a year."""
     s = re.sub(r'(?<=["\s,])((?:images|fonts|css|js|videos|pdfs)/)', r'/\1', s)
+    s = re.sub(r'"(/(?:css/style\.css|js/main\.js))"',
+               lambda m: f'"{m[1]}?v={hashlib.md5((OUT / m[1][1:]).read_bytes()).hexdigest()[:8]}"', s)
     s = re.sub(r'(href=")(favicon\.svg|favicon-32\.png|favicon\.ico|apple-touch-icon\.png)', r'\1/\2', s)
     return re.sub(r'href="([^"#]+\.html)(#[^"]*)?"',
                   lambda m: f'href="{U(m[1]) if m[1] in files else m[1]}{m[2] or ""}"', s)

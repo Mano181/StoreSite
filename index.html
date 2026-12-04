@@ -21,8 +21,8 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"/>
   <link rel="shortcut icon" href="/favicon.ico"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-  <link rel="stylesheet" href="/fonts/fonts.css"/>
-  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/css/style.css?v=24aa2f57"/>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -131,9 +131,9 @@
     </div>
     <div class="hero-media">
       <div class="hero-slideshow">
-      <div class="hero-slide is-active"><picture><source type="image/webp" srcset="/images/hero-slide-1-640.webp 640w, /images/hero-slide-1.webp 1068w" sizes="(max-width:1024px) 100vw, 40vw"><img src="/images/hero-slide-1.jpg" alt="Legrand Lyncus LED Touch Dimmer" width="1068" height="1542" fetchpriority="high" decoding="async"></picture></div>
-      <div class="hero-slide"><picture><source type="image/webp" srcset="/images/hero-slide-2-640.webp 640w, /images/hero-slide-2.webp 1068w" sizes="(max-width:1024px) 100vw, 40vw"><img src="/images/hero-slide-2.jpg" alt="Legrand Arteor Advance modular switches" width="1068" height="1542" loading="lazy" decoding="async"></picture></div>
-      <div class="hero-slide"><picture><source type="image/webp" srcset="/images/hero-slide-3-640.webp 640w, /images/hero-slide-3.webp 1068w" sizes="(max-width:1024px) 100vw, 40vw"><img src="/images/hero-slide-3.jpg" alt="Industrial plugs and sockets" width="1068" height="1542" loading="lazy" decoding="async"></picture></div>
+      <div class="hero-slide is-active"><picture><source type="image/avif" srcset="/images/hero-slide-1-640.avif 640w, /images/hero-slide-1-800.avif 800w, /images/hero-slide-1.avif 1068w" sizes="(max-width:1024px) 100vw, 40vw"><source type="image/webp" srcset="/images/hero-slide-1-640.webp 640w, /images/hero-slide-1-800.webp 800w, /images/hero-slide-1.webp 1068w" sizes="(max-width:1024px) 100vw, 40vw"><img src="/images/hero-slide-1.jpg" alt="Legrand Lyncus LED Touch Dimmer" width="1068" height="1542" fetchpriority="high" decoding="async"></picture></div>
+      <div class="hero-slide"><picture><source type="image/avif" srcset="/images/hero-slide-2-640.avif 640w, /images/hero-slide-2-800.avif 800w, /images/hero-slide-2.avif 1068w" sizes="(max-width:1024px) 100vw, 40vw"><source type="image/webp" srcset="/images/hero-slide-2-640.webp 640w, /images/hero-slide-2-800.webp 800w, /images/hero-slide-2.webp 1068w" sizes="(max-width:1024px) 100vw, 40vw"><img src="/images/hero-slide-2.jpg" alt="Legrand Arteor Advance modular switches" width="1068" height="1542" loading="lazy" decoding="async"></picture></div>
+      <div class="hero-slide"><picture><source type="image/avif" srcset="/images/hero-slide-3-640.avif 640w, /images/hero-slide-3-800.avif 800w, /images/hero-slide-3.avif 1068w" sizes="(max-width:1024px) 100vw, 40vw"><source type="image/webp" srcset="/images/hero-slide-3-640.webp 640w, /images/hero-slide-3-800.webp 800w, /images/hero-slide-3.webp 1068w" sizes="(max-width:1024px) 100vw, 40vw"><img src="/images/hero-slide-3.jpg" alt="Industrial plugs and sockets" width="1068" height="1542" loading="lazy" decoding="async"></picture></div>
     </div>
     </div>
   </div>
@@ -152,7 +152,7 @@
       <a href="/products/switches" class="feat-card reveal">
         <div class="feat-media">
           <video poster="/images/stock/switches-video-poster.webp" muted loop playsinline preload="none" aria-hidden="true">
-            <source src="/videos/switches.mp4" type="video/mp4">
+            <source src="/videos/switches-720.mp4" type="video/mp4">
           </video>
         </div>
         <div class="feat-info">
@@ -162,7 +162,7 @@
       <a href="/products/wires" class="feat-card reveal">
         <div class="feat-media">
           <video poster="/images/stock/wires-video-poster.webp" muted loop playsinline preload="none" aria-hidden="true">
-            <source src="/videos/wires.mp4" type="video/mp4">
+            <source src="/videos/wires-720.mp4" type="video/mp4">
           </video>
         </div>
         <div class="feat-info">
@@ -172,7 +172,7 @@
       <a href="/products/switchgear" class="feat-card reveal">
         <div class="feat-media">
           <video poster="/images/stock/switchgear-video-poster.webp" muted loop playsinline preload="none" aria-hidden="true">
-            <source src="/videos/switchgear.mp4" type="video/mp4">
+            <source src="/videos/switchgear-720.mp4" type="video/mp4">
           </video>
         </div>
         <div class="feat-info">
@@ -182,7 +182,7 @@
       <a href="/products/lighting" class="feat-card reveal">
         <div class="feat-media">
           <video poster="/images/stock/lighting-video-poster.webp" muted loop playsinline preload="none" aria-hidden="true">
-            <source src="/videos/lighting.mp4" type="video/mp4">
+            <source src="/videos/lighting-720.mp4" type="video/mp4">
           </video>
         </div>
         <div class="feat-info">
@@ -192,7 +192,7 @@
       <a href="/products/fans" class="feat-card reveal">
         <div class="feat-media">
           <video poster="/images/stock/fans-video-poster.webp" muted loop playsinline preload="none" aria-hidden="true">
-            <source src="/videos/fans.mp4" type="video/mp4">
+            <source src="/videos/fans-720.mp4" type="video/mp4">
           </video>
         </div>
         <div class="feat-info">
@@ -202,7 +202,7 @@
       <a href="/products/heaters" class="feat-card reveal">
         <div class="feat-media">
           <video poster="/images/stock/heaters-video-poster.webp" muted loop playsinline preload="none" aria-hidden="true">
-            <source src="/videos/heaters.mp4" type="video/mp4">
+            <source src="/videos/heaters-720.mp4" type="video/mp4">
           </video>
         </div>
         <div class="feat-info">
@@ -230,25 +230,25 @@
     </div>
     <div class="sector-grid">
       <article class="sector-card reveal">
-        <div class="sector-photo"><picture><source type="image/webp" srcset="/images/stock/sector-shop-640.webp 640w, /images/stock/sector-shop.webp 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><img src="/images/stock/sector-shop.jpg" alt="Retail shops & dealers" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
+        <div class="sector-photo"><picture><source type="image/avif" srcset="/images/stock/sector-shop-640.avif 640w, /images/stock/sector-shop-800.avif 800w, /images/stock/sector-shop.avif 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><source type="image/webp" srcset="/images/stock/sector-shop-640.webp 640w, /images/stock/sector-shop-800.webp 800w, /images/stock/sector-shop.webp 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><img src="/images/stock/sector-shop.jpg" alt="Retail shops & dealers" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
         <div class="sector-body">
           <h3>Retail shops &amp; dealers</h3>
         </div>
       </article>
       <article class="sector-card reveal">
-        <div class="sector-photo"><picture><source type="image/webp" srcset="/images/stock/sector-electrician-640.webp 640w, /images/stock/sector-electrician.webp 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><img src="/images/stock/sector-electrician.jpg" alt="Electricians" width="1200" height="900" loading="lazy" decoding="async"></picture></div>
+        <div class="sector-photo"><picture><source type="image/avif" srcset="/images/stock/sector-electrician-640.avif 640w, /images/stock/sector-electrician-800.avif 800w, /images/stock/sector-electrician.avif 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><source type="image/webp" srcset="/images/stock/sector-electrician-640.webp 640w, /images/stock/sector-electrician-800.webp 800w, /images/stock/sector-electrician.webp 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><img src="/images/stock/sector-electrician.jpg" alt="Electricians" width="1200" height="900" loading="lazy" decoding="async"></picture></div>
         <div class="sector-body">
           <h3>Electricians</h3>
         </div>
       </article>
       <article class="sector-card reveal">
-        <div class="sector-photo"><picture><source type="image/webp" srcset="/images/stock/sector-site-640.webp 640w, /images/stock/sector-site.webp 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><img src="/images/stock/sector-site.jpg" alt="Contractors" width="1200" height="795" loading="lazy" decoding="async"></picture></div>
+        <div class="sector-photo"><picture><source type="image/avif" srcset="/images/stock/sector-site-640.avif 640w, /images/stock/sector-site-800.avif 800w, /images/stock/sector-site.avif 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><source type="image/webp" srcset="/images/stock/sector-site-640.webp 640w, /images/stock/sector-site-800.webp 800w, /images/stock/sector-site.webp 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><img src="/images/stock/sector-site.jpg" alt="Contractors" width="1200" height="795" loading="lazy" decoding="async"></picture></div>
         <div class="sector-body">
           <h3>Contractors</h3>
         </div>
       </article>
       <article class="sector-card reveal">
-        <div class="sector-photo"><picture><source type="image/webp" srcset="/images/stock/sector-home-640.webp 640w, /images/stock/sector-home.webp 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><img src="/images/stock/sector-home.jpg" alt="Homes & apartments" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
+        <div class="sector-photo"><picture><source type="image/avif" srcset="/images/stock/sector-home-640.avif 640w, /images/stock/sector-home-800.avif 800w, /images/stock/sector-home.avif 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><source type="image/webp" srcset="/images/stock/sector-home-640.webp 640w, /images/stock/sector-home-800.webp 800w, /images/stock/sector-home.webp 1200w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 25vw"><img src="/images/stock/sector-home.jpg" alt="Homes & apartments" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
         <div class="sector-body">
           <h3>Homes &amp; apartments</h3>
         </div>
@@ -261,7 +261,7 @@
   <div class="container why-wrap">
     <div class="why-head">
       <h2 class="wipe">Why shops and contractors buy from Esan Electric.</h2>
-      <figure class="why-photo"><picture><source type="image/webp" srcset="/images/stock/sector-builder-640.webp 640w, /images/stock/sector-builder.webp 1200w" sizes="(max-width:1024px) 100vw, 40vw"><img src="/images/stock/sector-builder.jpg" alt="Builders reviewing plans on site" width="1200" height="675" loading="lazy" decoding="async"></picture></figure>
+      <figure class="why-photo"><picture><source type="image/avif" srcset="/images/stock/sector-builder-640.avif 640w, /images/stock/sector-builder-800.avif 800w, /images/stock/sector-builder.avif 1200w" sizes="(max-width:1024px) 100vw, 40vw"><source type="image/webp" srcset="/images/stock/sector-builder-640.webp 640w, /images/stock/sector-builder-800.webp 800w, /images/stock/sector-builder.webp 1200w" sizes="(max-width:1024px) 100vw, 40vw"><img src="/images/stock/sector-builder.jpg" alt="Builders reviewing plans on site" width="1200" height="675" loading="lazy" decoding="async"></picture></figure>
     </div>
     <ol class="why-list">
         <li class="why-item reveal">
@@ -380,6 +380,6 @@
   <a href="https://wa.me/917200523519" target="_blank" rel="noopener" class="float-btn wa" data-tip="WhatsApp" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a>
 </div>
 
-<script src="/js/main.js"></script>
+<script src="/js/main.js?v=6368fa85"></script>
 </body>
 </html>

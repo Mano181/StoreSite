@@ -197,11 +197,18 @@ if (!reduceMotion) {
     v.closest('.feat-media')?.querySelector('.feat-placeholder')?.remove();
   });
 
-  // Warm up: once the page has loaded, fetch the (small) clips in the background
-  // so they are ready before the cards scroll into view.
-  const warmUp = () => featVids.forEach(v => { v.preload = 'auto'; if (v.readyState === 0) v.load(); });
-  if (document.readyState === 'complete') warmUp();
-  else window.addEventListener('load', warmUp, { once: true });
+  // Fetch each clip only when its card is within ~600px of the viewport (posters show until then).
+  // Skip video entirely on Save-Data connections and keep the poster.
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (saveData) featVids.length = 0;
+  const prefetch = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const v = e.target;
+    v.preload = 'auto';
+    if (v.readyState === 0) v.load();
+    prefetch.unobserve(v);
+  }), { rootMargin: '600px 0px' });
+  featVids.forEach(v => prefetch.observe(v));
 
   if (featVids.length) {
     const inView = new Set();
