@@ -42,7 +42,7 @@ There is no test suite or linter. To verify a change, rebuild, run the preview s
 - CSS uses custom mask/clip-path shapes extensively (notched buttons, torn paper, cable connectors)
 - `data-group` attributes on product cards enable JS-based filtering
 - A card links to a catalogue PDF only if its slug (`"<type label> - <brand>"` lowercased, with each run of non-alphanumerics replaced by `-`) is a key in `CARD_PDFS`. If you rename a type or brand, update that key too, or the link silently disappears.
-- `pic()` writes `<name>-640.webp` and `<name>.webp` next to each source image, but only when they don't exist yet. After replacing a source image, delete its old `.webp` files. If Pillow is missing, the build silently falls back to a plain `<img>` with no WebP.
-- `DOMAIN` controls absolute URLs: canonical/og:url, structured-data URLs, sitemap.xml, robots.txt and llms.txt. If it is empty, these are left out.
+- `pic()` writes `<name>-640`, `<name>-800` and `<name>` in both `.avif` and `.webp` next to each source image, but only when they don't exist yet. After replacing a source image, delete its generated `.avif`/`.webp` files. If Pillow is missing, the build silently falls back to a plain `<img>` with no modern formats. The source JPG/PNG must stay in git: the deploy build regenerates from it.
+- `DOMAIN` controls absolute URLs: canonical/og:url, structured-data URLs, sitemap.xml, robots.txt and llms.txt. If it is empty, these are left out. `_headers` also hardcodes the domain in the PDF canonical `Link` rule, so update it there too if `DOMAIN` changes.
 - Responsive breakpoints: 1100px, 1024px, 768px, 560px
 - `prefers-reduced-motion` is respected throughout CSS and JS
