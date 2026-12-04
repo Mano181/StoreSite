@@ -205,7 +205,8 @@ if (!reduceMotion) {
     if (!e.isIntersecting) return;
     const v = e.target;
     v.preload = 'auto';
-    if (v.readyState === 0) v.load();
+    // Never load() a clip that play() was already called on: it would abort that play request.
+    if (v.readyState === 0 && v.paused) v.load();
     prefetch.unobserve(v);
   }), { rootMargin: '600px 0px' });
   featVids.forEach(v => prefetch.observe(v));
