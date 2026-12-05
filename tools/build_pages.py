@@ -83,6 +83,8 @@ SYMBOLS = {
     "heater": '<rect x="6" y="2" width="12" height="20" rx="5"/><path d="M12 8c-1.6 2-2.5 3-2.5 4.4a2.5 2.5 0 0 0 5 0C14.5 11 13.6 10 12 8z"/>',
     "home": '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/>',
     "play": '<polygon points="6,3 20,12 6,21"/>',
+    "camera": '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+    "image": '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
     "download": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     "file-pdf": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><text x="8" y="18" font-size="5" fill="currentColor" stroke="none">PDF</text>',
 }
@@ -878,10 +880,16 @@ def contact_page():
             <textarea id="f-message" name="message" placeholder="e.g. 1.5 sq mm wire, 50 rolls; 48&quot; ceiling fans, 100 pcs" required></textarea>
             <span class="hint">Feel free to call us directly on <a href="tel:{PHONE_TEL}">{PHONE_DISP}</a>.</span>
           </div>
-          <div class="form-group">
-            <label for="f-photo">Photo of your quote or list (optional)</label>
-            <input id="f-photo" type="file" name="photo" accept="image/*"/>
-            <span class="hint">Take a photo or choose one from your gallery. We receive a private link to it with your enquiry.</span>
+          <div class="form-group" role="group" aria-labelledby="photo-lbl">
+            <span class="field-label" id="photo-lbl">Photo of your quote or list (optional)</span>
+            <div class="photo-pick">
+              <input id="f-photo-cam" class="photo-input" type="file" accept="image/*" capture="environment"/>
+              <label for="f-photo-cam" class="photo-btn photo-cam">{ic("camera")} Take photo</label>
+              <input id="f-photo" class="photo-input" type="file" accept="image/*"/>
+              <label for="f-photo" class="photo-btn">{ic("image")} Choose from gallery</label>
+            </div>
+            <p class="photo-chosen" id="photoChosen" hidden><span></span> <button type="button" class="link-btn" id="photoRemove">Remove</button></p>
+            <span class="hint">We receive a private link to the photo with your enquiry.</span>
             <div id="tsBox" class="ts-box" hidden></div>
           </div>
           <button type="submit" class="btn-submit"><span class="spin" aria-hidden="true"></span><span class="bt">Send Enquiry</span></button>
