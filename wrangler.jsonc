@@ -1,6 +1,12 @@
 {
   "name": "esanelectrical",
   "compatibility_date": "2026-11-23",
-  "assets": { "directory": "./dist" },
+  "main": "worker/index.js",
+  // The Worker only runs for /api/*; everything else is served straight from static assets (with _headers/_redirects).
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // Private bucket for quote photos from the contact form (lifecycle rule deletes them after 90 days).
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "esan-quote-photos" }],
+  // Frontend hostnames whose Turnstile tokens /api/upload accepts. TURNSTILE_SECRET is a Worker secret.
+  "vars": { "TURNSTILE_HOSTNAMES": "esanelectrical.in" },
   "previews": {}
 }
