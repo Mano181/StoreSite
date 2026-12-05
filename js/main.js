@@ -137,19 +137,66 @@ form?.querySelectorAll('[required], [name="email"]').forEach(el => {
   el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) checkField(el); });
 });
 
+// ── Quote photo: Turnstile loads only once a photo is picked; the photo is shrunk in the browser,
+//    uploaded to /api/upload (private R2), and only its link goes to Web3Forms with the enquiry. ──
+const photoInput = document.getElementById('f-photo');
+const tsBox = document.getElementById('tsBox');
+let tsId = null, tsRequested = false;
+photoInput?.addEventListener('change', () => {
+  if (!photoInput.files.length || tsRequested) return;
+  tsRequested = true;
+  tsBox.hidden = false;
+  window.onTurnstileLoad = () => { tsId = window.turnstile.render(tsBox, { sitekey: form.dataset.tsSitekey, action: 'contact' }); };
+  document.head.appendChild(Object.assign(document.createElement('script'),
+    { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad', async: true }));
+});
+
+async function shrinkPhoto(file) {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return (await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82))) || file;
+  } catch { return file; } // browser can't decode it: send the original and let the server decide
+}
+
+async function uploadPhoto(file) {
+  const body = new FormData();
+  const img = await shrinkPhoto(file);
+  body.append('photo', img, img === file ? file.name : 'quote.jpg');
+  body.append('cf-turnstile-response', window.turnstile.getResponse(tsId));
+  try {
+    const res = await fetch('/api/upload', { method: 'POST', body });
+    if (!res.ok) throw new Error('upload failed');
+    return (await res.json()).url;
+  } finally {
+    window.turnstile.reset(tsId); // tokens are single-use
+  }
+}
+
 form?.addEventListener('submit', async e => {
   e.preventDefault();
   const required = [...form.querySelectorAll('[required], [name="email"]')];
   required.forEach(checkField);
   const bad = required.find(el => !el.checkValidity());
   if (bad) { bad.focus(); return; }
+  const photo = photoInput?.files[0];
+  if (photo && !(tsId !== null && window.turnstile.getResponse(tsId))) {
+    statusEl.textContent = 'One moment: please finish the security check under the photo, then send again.';
+    return;
+  }
+  statusEl.textContent = '';
   const data = new FormData(form);
+  data.delete('photo');
+  data.delete('cf-turnstile-response');
   const btn = form.querySelector('.btn-submit');
   const label = btn.querySelector('.bt');
   btn.disabled = true;
   btn.setAttribute('aria-busy', 'true');
-  label.textContent = 'Sending…';
+  label.textContent = photo ? 'Uploading photo…' : 'Sending…';
   try {
+    if (photo) { data.set('quote_photo', await uploadPhoto(photo)); label.textContent = 'Sending…'; }
     const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     if (!res.ok || !(await res.json()).success) throw new Error('send failed');
     document.getElementById('waFollow').href = waLink(data);

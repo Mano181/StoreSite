@@ -24,6 +24,7 @@ PHONE_TEL = "+917200523519"
 PHONE_DISP = "+91 72005 23519"
 EMAIL = "boseelectrical.karaikal@gmail.com"
 WA = "https://wa.me/917200523519"
+TURNSTILE_SITEKEY = "0x4AAAAAAGg2h0Cytr8BHVxA"  # public; secret is the Worker secret TURNSTILE_SECRET
 NAME = "Esan Electric Company"
 # Brand name -> (logo file or None, wordmark colour). With no logo file the name is shown as a coloured wordmark;
 # drop the real logo into images/brands/ and set the path to use it.
@@ -837,7 +838,7 @@ def contact_page():
       <div class="form-card reveal">
         <h3>Send an Enquiry</h3>
         <p>Fill in your details and we'll get back to you with rates and availability.</p>
-        <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" novalidate data-ts-sitekey="{TURNSTILE_SITEKEY}">
           <input type="hidden" name="access_key" value="61e3df01-d077-4877-a8a6-72f1411da4ed"/>
           <input type="hidden" name="subject" value="New wholesale enquiry — Esan Electric"/>
           <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"/>
@@ -876,6 +877,12 @@ def contact_page():
             <label for="f-message">Products &amp; quantities</label>
             <textarea id="f-message" name="message" placeholder="e.g. 1.5 sq mm wire, 50 rolls; 48&quot; ceiling fans, 100 pcs" required></textarea>
             <span class="hint">Feel free to call us directly on <a href="tel:{PHONE_TEL}">{PHONE_DISP}</a>.</span>
+          </div>
+          <div class="form-group">
+            <label for="f-photo">Photo of your quote or list (optional)</label>
+            <input id="f-photo" type="file" name="photo" accept="image/*"/>
+            <span class="hint">Take a photo or choose one from your gallery. We receive a private link to it with your enquiry.</span>
+            <div id="tsBox" class="ts-box" hidden></div>
           </div>
           <button type="submit" class="btn-submit"><span class="spin" aria-hidden="true"></span><span class="bt">Send Enquiry</span></button>
           <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
