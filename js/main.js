@@ -122,7 +122,7 @@ function waLink(data) {
 }
 
 // Inline validation: show a message only after the user leaves a field
-const MESSAGES = { name: 'Please enter your name.', phone: 'Please enter a phone number we can call.', message: 'Tell us which products and how many.', email: 'Please enter a valid email address.' };
+const MESSAGES = { name: 'Please enter your name.', phone: 'Please enter a phone number we can call.', email: 'Please enter a valid email address.' };
 function checkField(el) {
   el.parentElement.querySelector('.field-error')?.remove();
   el.removeAttribute('aria-invalid');
@@ -139,17 +139,31 @@ form?.querySelectorAll('[required], [name="email"]').forEach(el => {
 
 // ── Quote photo: Turnstile loads only once a photo is picked; the photo is shrunk in the browser,
 //    uploaded to /api/upload (private R2), and only its link goes to Web3Forms with the enquiry. ──
-const photoInput = document.getElementById('f-photo');
+// Two pickers: "Take photo" (capture=environment opens the camera; hidden on mouse devices) and "Choose from gallery".
+const photoInputs = [...document.querySelectorAll('.photo-input')];
+const photoChosen = document.getElementById('photoChosen');
 const tsBox = document.getElementById('tsBox');
-let tsId = null, tsRequested = false;
-photoInput?.addEventListener('change', () => {
-  if (!photoInput.files.length || tsRequested) return;
+let chosenPhoto = null, tsId = null, tsRequested = false;
+function setPhoto(file, from) {
+  chosenPhoto = file;
+  photoInputs.forEach(i => { if (i !== from) i.value = ''; });
+  photoChosen.hidden = !file;
+  if (file) photoChosen.querySelector('span').textContent = `Photo attached: ${file.name}`;
+}
+function loadTurnstile() {
+  if (tsRequested) return;
   tsRequested = true;
   tsBox.hidden = false;
   window.onTurnstileLoad = () => { tsId = window.turnstile.render(tsBox, { sitekey: form.dataset.tsSitekey, action: 'contact' }); };
   document.head.appendChild(Object.assign(document.createElement('script'),
     { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad', async: true }));
-});
+}
+photoInputs.forEach(input => input.addEventListener('change', () => {
+  if (!input.files.length) return;
+  setPhoto(input.files[0], input);
+  loadTurnstile();
+}));
+document.getElementById('photoRemove')?.addEventListener('click', () => setPhoto(null, null));
 
 async function shrinkPhoto(file) {
   try {
@@ -181,14 +195,13 @@ form?.addEventListener('submit', async e => {
   required.forEach(checkField);
   const bad = required.find(el => !el.checkValidity());
   if (bad) { bad.focus(); return; }
-  const photo = photoInput?.files[0];
+  const photo = chosenPhoto;
   if (photo && !(tsId !== null && window.turnstile.getResponse(tsId))) {
     statusEl.textContent = 'One moment: please finish the security check under the photo, then send again.';
     return;
   }
   statusEl.textContent = '';
   const data = new FormData(form);
-  data.delete('photo');
   data.delete('cf-turnstile-response');
   const btn = form.querySelector('.btn-submit');
   const label = btn.querySelector('.bt');
@@ -201,6 +214,7 @@ form?.addEventListener('submit', async e => {
     if (!res.ok || !(await res.json()).success) throw new Error('send failed');
     document.getElementById('waFollow').href = waLink(data);
     form.reset();
+    setPhoto(null, null);
     form.hidden = true;
     form.parentElement.querySelectorAll(':scope > h3, :scope > p').forEach(n => n.hidden = true);
     successEl.hidden = false;
