@@ -11,7 +11,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent
 # Set to the real site URL (no trailing slash), e.g. "https://www.example.com", once hosting is chosen.
 # While empty, canonical/og:url, absolute URLs in structured data, sitemap.xml, robots.txt and llms.txt are omitted.
 DOMAIN = "https://esanelectrical.in"
-PDF_BASE = "pdfs"
+PDF_BASE = "https://files.esanelectrical.in"  # R2 bucket esan-catalogues (serves byte ranges, so PDFs open page by page)
 
 def U(path):
     """Output file path -> public URL (Cloudflare Pages): index.html -> /, products/index.html -> /products/, products/fans.html -> /products/fans."""
@@ -466,7 +466,7 @@ def category_page(key):
         entry = {"@type": "ListItem", "position": i + 1, "name": name}
         pdf = CARD_PDFS.get(re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"))
         if pdf and DOMAIN:
-            entry["url"] = f"{DOMAIN}/{pdf}"
+            entry["url"] = pdf
         products.append(entry)
     ld = [
         {"@context": "https://schema.org", "@type": "ItemList", "name": label, "itemListElement": products},

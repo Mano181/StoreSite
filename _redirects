@@ -1,0 +1,2 @@
+# Catalogue PDFs moved to the R2 bucket behind files.esanelectrical.in
+/pdfs/* https://files.esanelectrical.in/:splat 301

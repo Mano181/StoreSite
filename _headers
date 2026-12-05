@@ -8,7 +8,3 @@
   Cache-Control: public, max-age=31536000, immutable
 /js/*
   Cache-Control: public, max-age=31536000, immutable
-/pdfs/*
-  Cache-Control: public, max-age=86400
-/pdfs/:file
-  Link: <https://esanelectrical.in/pdfs/:file>; rel="canonical"
