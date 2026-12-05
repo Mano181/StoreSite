@@ -122,7 +122,7 @@ function waLink(data) {
 }
 
 // Inline validation: show a message only after the user leaves a field
-const MESSAGES = { name: 'Please enter your name.', phone: 'Please enter a phone number we can call.', message: 'Tell us which products and how many.', email: 'Please enter a valid email address.' };
+const MESSAGES = { name: 'Please enter your name.', phone: 'Please enter a phone number we can call.', email: 'Please enter a valid email address.' };
 function checkField(el) {
   el.parentElement.querySelector('.field-error')?.remove();
   el.removeAttribute('aria-invalid');

@@ -877,7 +877,7 @@ def contact_page():
           </div>
           <div class="form-group">
             <label for="f-message">Products &amp; quantities</label>
-            <textarea id="f-message" name="message" placeholder="e.g. 1.5 sq mm wire, 50 rolls; 48&quot; ceiling fans, 100 pcs" required></textarea>
+            <textarea id="f-message" name="message" placeholder="e.g. 1.5 sq mm wire, 50 rolls; 48&quot; ceiling fans, 100 pcs"></textarea>
             <span class="hint">Feel free to call us directly on <a href="tel:{PHONE_TEL}">{PHONE_DISP}</a>.</span>
           </div>
           <div class="form-group" role="group" aria-labelledby="photo-lbl">
@@ -889,7 +889,6 @@ def contact_page():
               <label for="f-photo" class="photo-btn">{ic("image")} Choose from gallery</label>
             </div>
             <p class="photo-chosen" id="photoChosen" hidden><span></span> <button type="button" class="link-btn" id="photoRemove">Remove</button></p>
-            <span class="hint">We receive a private link to the photo with your enquiry.</span>
             <div id="tsBox" class="ts-box" hidden></div>
           </div>
           <button type="submit" class="btn-submit"><span class="spin" aria-hidden="true"></span><span class="bt">Send Enquiry</span></button>
