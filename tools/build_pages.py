@@ -884,12 +884,21 @@ def contact_page():
             <span class="field-label" id="photo-lbl">Photo of your quote or list (optional)</span>
             <div class="photo-pick">
               <input id="f-photo-cam" class="photo-input" type="file" accept="image/*" capture="environment"/>
-              <label for="f-photo-cam" class="photo-btn photo-cam">{ic("camera")} Take photo</label>
+              <button type="button" class="photo-btn photo-cam" id="photoCamBtn">{ic("camera")} Take photo</button>
               <input id="f-photo" class="photo-input" type="file" accept="image/*"/>
               <label for="f-photo" class="photo-btn">{ic("image")} Choose from gallery</label>
             </div>
             <p class="photo-chosen" id="photoChosen" hidden><span></span> <button type="button" class="link-btn" id="photoRemove">Remove</button></p>
+            <p class="photo-msg" id="photoMsg" role="status" hidden></p>
             <div id="tsBox" class="ts-box" hidden></div>
+          </div>
+          <div class="cam-modal" id="camModal" role="dialog" aria-modal="true" aria-label="Take a photo of your quote" hidden>
+            <video id="camVideo" playsinline muted></video>
+            <div class="cam-bar">
+              <button type="button" class="cam-cancel" id="camCancel">Cancel</button>
+              <button type="button" class="cam-shot" id="camShot" aria-label="Take photo"></button>
+              <span class="cam-spacer" aria-hidden="true"></span>
+            </div>
           </div>
           <button type="submit" class="btn-submit"><span class="spin" aria-hidden="true"></span><span class="bt">Send Enquiry</span></button>
           <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
