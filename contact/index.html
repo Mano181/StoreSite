@@ -22,7 +22,7 @@
   <link rel="shortcut icon" href="/favicon.ico"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin/>
-  <link rel="stylesheet" href="/css/style.css?v=e2d30d74"/>
+  <link rel="stylesheet" href="/css/style.css?v=d5b755d6"/>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -217,35 +217,14 @@
             </div>
           </div>
           <div class="form-group">
-            <label for="f-email">Email address</label>
-            <input id="f-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email"/>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="f-type">I am a</label>
-              <select id="f-type" name="buyer_type">
-                <option value="">— Select —</option>
-                <option value="retail">Retail shop / dealer</option>
-                <option value="contractor">Contractor / builder</option>
-                <option value="electrician">Electrician</option>
-                <option value="homeowner">Homeowner</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="f-city">Town or city</label>
-              <input id="f-city" type="text" name="city" placeholder="Where should we deliver?"/>
-            </div>
-          </div>
-          <div class="form-group">
             <label for="f-message">Products &amp; quantities</label>
             <textarea id="f-message" name="message" placeholder="e.g. 1.5 sq mm wire, 50 rolls; 48&quot; ceiling fans, 100 pcs"></textarea>
             <span class="hint">Feel free to call us directly on <a href="tel:+917200523519">+91 72005 23519</a>.</span>
           </div>
           <div class="form-group" role="group" aria-labelledby="photo-lbl">
-            <span class="field-label" id="photo-lbl">Photo of your quote or list (optional)</span>
+            <span class="field-label" id="photo-lbl">Attach your quote or list</span>
             <div class="photo-pick">
-              <input id="f-photo-cam" class="photo-input" type="file" accept="image/*" capture="environment"/>
+              <input id="f-photo-cam" class="photo-input" type="file" accept="image/*" capture="environment" tabindex="-1"/>
               <button type="button" class="photo-btn photo-cam" id="photoCamBtn"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Take photo</button>
               <input id="f-photo" class="photo-input" type="file" accept="image/*"/>
               <label for="f-photo" class="photo-btn"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> Choose from gallery</label>
@@ -254,6 +233,30 @@
             <p class="photo-msg" id="photoMsg" role="status" hidden></p>
             <div id="tsBox" class="ts-box" hidden></div>
           </div>
+          <details class="more-details" id="moreDetails">
+            <summary>More details (optional)</summary>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-city">Town or city</label>
+                <input id="f-city" type="text" name="city" placeholder="Where should we deliver?"/>
+              </div>
+              <div class="form-group">
+                <label for="f-type">I am a</label>
+                <select id="f-type" name="buyer_type">
+                  <option value="">— Select —</option>
+                  <option value="retail">Retail shop / dealer</option>
+                  <option value="contractor">Contractor / builder</option>
+                  <option value="electrician">Electrician</option>
+                  <option value="homeowner">Homeowner</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email address</label>
+              <input id="f-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email"/>
+            </div>
+          </details>
           <div class="cam-modal" id="camModal" role="dialog" aria-modal="true" aria-label="Take a photo of your quote" hidden>
             <video id="camVideo" playsinline muted></video>
             <div class="cam-bar">
@@ -353,10 +356,9 @@
 </footer>
 
 <div class="floating-btns">
-  <a href="tel:+917200523519" class="float-btn ph" data-tip="Call Us" aria-label="Call us"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
   <a href="https://wa.me/917200523519" target="_blank" rel="noopener" class="float-btn wa" data-tip="WhatsApp" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a>
 </div>
 
-<script src="/js/main.js?v=45b54a46"></script>
+<script src="/js/main.js?v=496c7463"></script>
 </body>
 </html>

@@ -240,7 +240,6 @@ FOOTER = f'''
 </footer>
 
 <div class="floating-btns">
-  <a href="tel:{PHONE_TEL}" class="float-btn ph" data-tip="Call Us" aria-label="Call us">{ic("phone")}</a>
   <a href="{WA}" target="_blank" rel="noopener" class="float-btn wa" data-tip="WhatsApp" aria-label="WhatsApp">{ic("chat")}</a>
 </div>
 
@@ -855,35 +854,14 @@ def contact_page():
             </div>
           </div>
           <div class="form-group">
-            <label for="f-email">Email address</label>
-            <input id="f-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email"/>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="f-type">I am a</label>
-              <select id="f-type" name="buyer_type">
-                <option value="">— Select —</option>
-                <option value="retail">Retail shop / dealer</option>
-                <option value="contractor">Contractor / builder</option>
-                <option value="electrician">Electrician</option>
-                <option value="homeowner">Homeowner</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="f-city">Town or city</label>
-              <input id="f-city" type="text" name="city" placeholder="Where should we deliver?"/>
-            </div>
-          </div>
-          <div class="form-group">
             <label for="f-message">Products &amp; quantities</label>
             <textarea id="f-message" name="message" placeholder="e.g. 1.5 sq mm wire, 50 rolls; 48&quot; ceiling fans, 100 pcs"></textarea>
             <span class="hint">Feel free to call us directly on <a href="tel:{PHONE_TEL}">{PHONE_DISP}</a>.</span>
           </div>
           <div class="form-group" role="group" aria-labelledby="photo-lbl">
-            <span class="field-label" id="photo-lbl">Photo of your quote or list (optional)</span>
+            <span class="field-label" id="photo-lbl">Attach your quote or list</span>
             <div class="photo-pick">
-              <input id="f-photo-cam" class="photo-input" type="file" accept="image/*" capture="environment"/>
+              <input id="f-photo-cam" class="photo-input" type="file" accept="image/*" capture="environment" tabindex="-1"/>
               <button type="button" class="photo-btn photo-cam" id="photoCamBtn">{ic("camera")} Take photo</button>
               <input id="f-photo" class="photo-input" type="file" accept="image/*"/>
               <label for="f-photo" class="photo-btn">{ic("image")} Choose from gallery</label>
@@ -892,6 +870,30 @@ def contact_page():
             <p class="photo-msg" id="photoMsg" role="status" hidden></p>
             <div id="tsBox" class="ts-box" hidden></div>
           </div>
+          <details class="more-details" id="moreDetails">
+            <summary>More details (optional)</summary>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-city">Town or city</label>
+                <input id="f-city" type="text" name="city" placeholder="Where should we deliver?"/>
+              </div>
+              <div class="form-group">
+                <label for="f-type">I am a</label>
+                <select id="f-type" name="buyer_type">
+                  <option value="">— Select —</option>
+                  <option value="retail">Retail shop / dealer</option>
+                  <option value="contractor">Contractor / builder</option>
+                  <option value="electrician">Electrician</option>
+                  <option value="homeowner">Homeowner</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email address</label>
+              <input id="f-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email"/>
+            </div>
+          </details>
           <div class="cam-modal" id="camModal" role="dialog" aria-modal="true" aria-label="Take a photo of your quote" hidden>
             <video id="camVideo" playsinline muted></video>
             <div class="cam-bar">

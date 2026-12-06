@@ -246,7 +246,7 @@ form?.addEventListener('submit', async e => {
   const required = [...form.querySelectorAll('[required], [name="email"]')];
   required.forEach(checkField);
   const bad = required.find(el => !el.checkValidity());
-  if (bad) { bad.focus(); return; }
+  if (bad) { bad.closest('details')?.setAttribute('open', ''); bad.focus(); return; }
   const photo = chosenPhoto;
   if (photo && !(tsId !== null && window.turnstile.getResponse(tsId))) {
     statusEl.textContent = 'One moment: please finish the security check under the photo, then send again.';
@@ -354,7 +354,7 @@ if (form) {
   ['category', 'type'].forEach(k => {
     const v = params.get(k);
     const field = form.querySelector(`[name="${k === 'type' ? 'buyer_type' : k}"]`);
-    if (v && field) field.value = v;
+    if (v && field) { field.value = v; field.closest('details')?.setAttribute('open', ''); }
   });
 }
 
