@@ -419,10 +419,22 @@ html.js .wire-steps.visible li:nth-child(2)::after{transition-delay:0.8s;}
 .ts-box{margin-top:10px;min-height:65px;}
 .field-label{display:block;font-size:0.92rem;font-weight:700;color:var(--ink);margin-bottom:7px;}
 .photo-pick{display:flex;flex-wrap:wrap;gap:10px;}
-.photo-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;}
+/* Specific enough to beat ".form-group input" (width:100%; padding) or the invisible inputs cover the buttons and swallow the taps. */
+.form-group .photo-pick .photo-input{position:absolute;width:1px;height:1px;min-height:0;margin:-1px;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none;}
 .photo-pick .photo-btn{display:inline-flex;margin:0;align-items:center;gap:8px;padding:11px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;font-size:0.92rem;color:var(--ink);cursor:pointer;}
 .photo-pick .photo-btn .ic{width:18px;height:18px;}
 .photo-pick .photo-btn:hover,.photo-pick .photo-input:focus-visible + .photo-btn{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint);}
+.photo-pick button.photo-btn{font-family:inherit;line-height:inherit;}
+.photo-msg{margin-top:8px;font-size:0.88rem;color:var(--accent-deep);}
+.cam-modal{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;}
+.cam-modal[hidden]{display:none;}
+.cam-modal video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000;}
+.cam-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 22px calc(18px + env(safe-area-inset-bottom));background:#000;}
+.cam-cancel{background:none;border:none;color:#fff;font:inherit;font-weight:600;font-size:1rem;padding:12px;min-width:84px;text-align:left;cursor:pointer;}
+.cam-spacer{min-width:84px;}
+.cam-shot{width:68px;height:68px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #000;cursor:pointer;padding:0;}
+.cam-shot:active{transform:scale(.94);}
+.cam-modal button:focus-visible{outline:3px solid var(--accent-on-dark);outline-offset:3px;}
 .photo-chosen{margin-top:8px;font-size:0.9rem;color:var(--ink);}
 .photo-chosen .link-btn{margin:0;padding:4px 6px;}
 @media (hover:hover) and (pointer:fine){.photo-pick .photo-cam{display:none;}}

@@ -22,7 +22,7 @@
   <link rel="shortcut icon" href="/favicon.ico"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin/>
-  <link rel="stylesheet" href="/css/style.css?v=4b297943"/>
+  <link rel="stylesheet" href="/css/style.css?v=e2d30d74"/>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -246,12 +246,21 @@
             <span class="field-label" id="photo-lbl">Photo of your quote or list (optional)</span>
             <div class="photo-pick">
               <input id="f-photo-cam" class="photo-input" type="file" accept="image/*" capture="environment"/>
-              <label for="f-photo-cam" class="photo-btn photo-cam"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Take photo</label>
+              <button type="button" class="photo-btn photo-cam" id="photoCamBtn"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Take photo</button>
               <input id="f-photo" class="photo-input" type="file" accept="image/*"/>
               <label for="f-photo" class="photo-btn"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> Choose from gallery</label>
             </div>
             <p class="photo-chosen" id="photoChosen" hidden><span></span> <button type="button" class="link-btn" id="photoRemove">Remove</button></p>
+            <p class="photo-msg" id="photoMsg" role="status" hidden></p>
             <div id="tsBox" class="ts-box" hidden></div>
+          </div>
+          <div class="cam-modal" id="camModal" role="dialog" aria-modal="true" aria-label="Take a photo of your quote" hidden>
+            <video id="camVideo" playsinline muted></video>
+            <div class="cam-bar">
+              <button type="button" class="cam-cancel" id="camCancel">Cancel</button>
+              <button type="button" class="cam-shot" id="camShot" aria-label="Take photo"></button>
+              <span class="cam-spacer" aria-hidden="true"></span>
+            </div>
           </div>
           <button type="submit" class="btn-submit"><span class="spin" aria-hidden="true"></span><span class="bt">Send Enquiry</span></button>
           <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
@@ -348,6 +357,6 @@
   <a href="https://wa.me/917200523519" target="_blank" rel="noopener" class="float-btn wa" data-tip="WhatsApp" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a>
 </div>
 
-<script src="/js/main.js?v=780b801a"></script>
+<script src="/js/main.js?v=45b54a46"></script>
 </body>
 </html>

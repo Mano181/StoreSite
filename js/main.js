@@ -142,12 +142,14 @@ form?.querySelectorAll('[required], [name="email"]').forEach(el => {
 // Two pickers: "Take photo" (capture=environment opens the camera; hidden on mouse devices) and "Choose from gallery".
 const photoInputs = [...document.querySelectorAll('.photo-input')];
 const photoChosen = document.getElementById('photoChosen');
+const photoMsg = document.getElementById('photoMsg');
 const tsBox = document.getElementById('tsBox');
 let chosenPhoto = null, tsId = null, tsRequested = false;
 function setPhoto(file, from) {
   chosenPhoto = file;
   photoInputs.forEach(i => { if (i !== from) i.value = ''; });
   photoChosen.hidden = !file;
+  if (file) photoMsg.hidden = true;
   if (file) photoChosen.querySelector('span').textContent = `Photo attached: ${file.name}`;
 }
 function loadTurnstile() {
@@ -164,6 +166,56 @@ photoInputs.forEach(input => input.addEventListener('change', () => {
   loadTurnstile();
 }));
 document.getElementById('photoRemove')?.addEventListener('click', () => setPhoto(null, null));
+
+// In-page camera. Browsers increasingly ignore <input capture> (Chrome/Edge on Android 14+ open the photo picker),
+// so "Take photo" opens the camera itself with getUserMedia. Without that API (or HTTPS) it falls back to the
+// capture file input; if the camera is blocked or missing it explains how to carry on.
+const camBtn = document.getElementById('photoCamBtn');
+const camModal = document.getElementById('camModal');
+if (camBtn && camModal) {
+  const camVideo = document.getElementById('camVideo');
+  let camStream = null;
+  const camNote = msg => { photoMsg.textContent = msg; photoMsg.hidden = false; };
+  const stopCam = () => {
+    camStream?.getTracks().forEach(t => t.stop());
+    camStream = null;
+    camVideo.srcObject = null;
+    camModal.hidden = true;
+    document.body.style.overflow = '';
+    camBtn.focus();
+  };
+  camBtn.addEventListener('click', async () => {
+    photoMsg.hidden = true;
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return document.getElementById('f-photo-cam').click();
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({ audio: false,
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    } catch (err) {
+      return camNote(err.name === 'NotAllowedError'
+        ? 'Camera access is blocked. Allow it in your browser settings, or use "Choose from gallery".'
+        : 'Could not open the camera. Please use "Choose from gallery".');
+    }
+    camVideo.srcObject = camStream;
+    camModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { await camVideo.play(); } catch { /* autoplay is allowed for a muted, user-started stream */ }
+    document.getElementById('camShot').focus();
+  });
+  document.getElementById('camShot').addEventListener('click', () => {
+    if (!camVideo.videoWidth) return;
+    const c = Object.assign(document.createElement('canvas'), { width: camVideo.videoWidth, height: camVideo.videoHeight });
+    c.getContext('2d').drawImage(camVideo, 0, 0);
+    c.toBlob(blob => {
+      stopCam();
+      if (!blob) return camNote('Could not capture the photo. Please try again.');
+      setPhoto(new File([blob], `quote-photo-${Date.now()}.jpg`, { type: 'image/jpeg' }), null);
+      loadTurnstile();
+    }, 'image/jpeg', 0.9);
+  });
+  document.getElementById('camCancel').addEventListener('click', stopCam);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !camModal.hidden) stopCam(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !camModal.hidden) stopCam(); });
+}
 
 async function shrinkPhoto(file) {
   try {
