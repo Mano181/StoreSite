@@ -113,7 +113,7 @@ const statusEl = document.getElementById('formStatus');
 const successEl = document.getElementById('formSuccess');
 
 function waLink(data) {
-  const lines = ['Hi Esan Electric, I would like wholesale rates.',
+  const lines = ['Hi Esan Electrical, I would like wholesale rates.',
     data.get('message') && `Requirement: ${data.get('message')}`,
     data.get('city') && `Town/City: ${data.get('city')}`,
     data.get('name') && `Name: ${data.get('name')}`,
