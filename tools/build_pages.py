@@ -25,7 +25,7 @@ PHONE_DISP = "+91 72005 23519"
 EMAIL = "boseelectrical.karaikal@gmail.com"
 WA = "https://wa.me/917200523519"
 TURNSTILE_SITEKEY = "0x4AAAAAAGg2h0Cytr8BHVxA"  # public; secret is the Worker secret TURNSTILE_SECRET
-NAME = "Esan Electric Company"
+NAME = "Esan Electrical Company"
 # Brand name -> (logo file or None, wordmark colour). With no logo file the name is shown as a coloured wordmark;
 # drop the real logo into images/brands/ and set the path to use it.
 BRAND_STYLE = {
@@ -179,7 +179,7 @@ def nav(active):
     return f'''
 <nav class="navbar" aria-label="Main">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="Esan Electric home">
+    <a href="index.html" class="nav-logo" aria-label="Esan Electrical home">
       <img class="nl-mark" src="images/esan-monogram.svg" width="44" height="44" alt="">
       <span class="nl-text"><b>ESAN</b><i>ELECTRICAL</i></span>
     </a>
@@ -326,7 +326,7 @@ CATS = {
         "file": "products/fans.html", "label": "Fans & Ventilation", "icon": "fan", "img": "images/stock/fans.jpg",
         "video": "RE2KY74dWqc",
         "blurb": "Ceiling, BLDC, exhaust, table &amp; pedestal fans",
-        "title": "Wholesale Fans in Karaikal & Tamil Nadu — Ceiling, BLDC, Exhaust | Esan Electric",
+        "title": "Wholesale Fans in Karaikal & Tamil Nadu — Ceiling, BLDC, Exhaust | Esan Electrical",
         "desc": "Wholesale ceiling fans, BLDC fans, exhaust fans, table and pedestal fans from our Karaikal store for retail shops, dealers and contractors across Puducherry and Tamil Nadu. Bulk rates on request.",
         "h1": "Fans (Designer &amp; Standard)",
         "lead": "A complete range of ceiling, BLDC, exhaust, table and pedestal fans for dealers, contractors and project buyers.",
@@ -345,7 +345,7 @@ CATS = {
         "file": "products/lighting.html", "label": "Lighting Solutions", "icon": "bulb", "img": "images/stock/lighting.jpg",
         "video": "StcpNahIIos",
         "blurb": "Bulbs, tubes, downlights &amp; battens",
-        "title": "Wholesale LED Lights, Bulbs & Tubes in Karaikal & Tamil Nadu | Esan Electric",
+        "title": "Wholesale LED Lights, Bulbs & Tubes in Karaikal & Tamil Nadu | Esan Electrical",
         "desc": "Wholesale LED bulbs, tube lights, downlights and battens from our Karaikal store for retail shops, dealers and contractors across Puducherry and Tamil Nadu. Bulk rates on request.",
         "h1": "Lighting (Designer &amp; Standard)",
         "lead": "A complete range of LED bulbs, tubes, downlights and battens for dealers, contractors and builders.",
@@ -361,7 +361,7 @@ CATS = {
         "file": "products/switches.html", "label": "Switches & Accessories", "icon": "switch", "img": "images/stock/switches.jpg",
         "video": "dmk7sjuuM6E",
         "blurb": "Modular switches &amp; accessories",
-        "title": "Wholesale Switches & Accessories in Karaikal & Tamil Nadu | Esan Electric",
+        "title": "Wholesale Switches & Accessories in Karaikal & Tamil Nadu | Esan Electrical",
         "desc": "Wholesale modular switches, switch plates and accessories from our Karaikal store for retail shops, electricians, contractors and builders across Puducherry and Tamil Nadu. Bulk rates on request.",
         "h1": "Switches &amp; Accessories",
         "lead": "Modular switches and accessories from trusted brands for electricians, contractors and builders.",
@@ -377,7 +377,7 @@ CATS = {
         "file": "products/wires.html", "label": "Wires & Cables", "icon": "plug", "img": "images/stock/wires.jpg",
         "video": "dKHI52dC7j0",
         "blurb": "Copper wire and cables by the roll",
-        "title": "Bulk Electrical Wires & Cables Supplier in Karaikal & Tamil Nadu | Esan Electric",
+        "title": "Bulk Electrical Wires & Cables Supplier in Karaikal & Tamil Nadu | Esan Electrical",
         "desc": "Bulk copper house wires and electrical cables from our Karaikal store for retail shops, electricians, contractors and builders across Puducherry and Tamil Nadu. Per-roll and bulk rates on request.",
         "h1": "Wires &amp; Cables",
         "lead": "Copper house wire and cables, supplied by the roll or in bulk, for electricians, contractors and builders.",
@@ -395,7 +395,7 @@ CATS = {
         "file": "products/switchgear.html", "label": "Switchgear & Protection Devices", "icon": "switch", "img": "images/stock/switchgear.jpg",
         "video": "uXgtDtYxHdk",
         "blurb": "Distribution boards, MCBs &amp; RCCBs",
-        "title": "Wholesale Distribution Boards & MCB in Karaikal & Tamil Nadu | Esan Electric",
+        "title": "Wholesale Distribution Boards & MCB in Karaikal & Tamil Nadu | Esan Electrical",
         "desc": "Wholesale distribution boards, MCBs, MCCBs, RCCBs and isolators from our Karaikal store for retail shops, electricians, contractors and builders across Puducherry and Tamil Nadu. Bulk rates on request.",
         "h1": "Switchgear &amp; Protection",
         "lead": "Distribution boards, circuit breakers and earth-leakage protection for electricians, contractors and builders.",
@@ -412,7 +412,7 @@ CATS = {
         "file": "products/heaters.html", "label": "Water Heaters", "icon": "heater", "img": "images/stock/heaters.jpg",
         "video": "VzTQTrrfJXc",
         "blurb": "Storage and instant water heaters",
-        "title": "Wholesale Water Heaters in Karaikal & Tamil Nadu | Esan Electric",
+        "title": "Wholesale Water Heaters in Karaikal & Tamil Nadu | Esan Electrical",
         "desc": "Wholesale water heaters from our Karaikal store for retail shops, dealers, electricians, contractors and builders across Puducherry and Tamil Nadu. Bulk rates on request.",
         "h1": "Water Heaters",
         "lead": "Water heaters from leading brands for dealers, electricians, contractors and builders.",
@@ -494,7 +494,7 @@ def category_page(key):
         cards = [b for b in brand_cards(key) if b[0] == g]
         s += "\n".join(product_card(key, *b) for b in cards)
     s += '    </div>\n'
-    wa_text = quote(f"Hi Esan Electric, I would like wholesale rates for {c['label']}.")
+    wa_text = quote(f"Hi Esan Electrical, I would like wholesale rates for {c['label']}.")
     s += '''    <p class="back-link"><a href="products/index.html">← All categories</a></p>
   </div>
 </section>
@@ -548,8 +548,8 @@ def video_grid():
 
 
 def products_page():
-    s = head("Wholesale Fans, Wires & LED Lighting — Product Range | Esan Electric, Karaikal",
-             "Browse Esan Electric's wholesale range in Karaikal: fans, wires and cables, LED lighting, MCB switchgear and water heaters for retail shops, dealers and contractors across Puducherry and Tamil Nadu.",
+    s = head("Wholesale Fans, Wires & LED Lighting — Product Range | Esan Electrical, Karaikal",
+             "Browse Esan Electrical's wholesale range in Karaikal: fans, wires and cables, LED lighting, MCB switchgear and water heaters for retail shops, dealers and contractors across Puducherry and Tamil Nadu.",
              "products/index.html") + nav("products")
     s += f'''
 <main id="main">
@@ -569,8 +569,8 @@ def products_page():
 
 
 def index_page():
-    s = head("Esan Electric Karaikal — Wholesale Fans, Wires & LED Lighting in Puducherry & Tamil Nadu",
-             "Esan Electric Company, Karaikal, supplies fans, wires & cables, LED lighting, MCB switchgear and water heaters wholesale to retail shops, dealers, contractors and builders across Puducherry and Tamil Nadu. Request our rate sheet.",
+    s = head("Esan Electrical Karaikal — Wholesale Fans, Wires & LED Lighting in Puducherry & Tamil Nadu",
+             "Esan Electrical Company, Karaikal, supplies fans, wires & cables, LED lighting, MCB switchgear and water heaters wholesale to retail shops, dealers, contractors and builders across Puducherry and Tamil Nadu. Request our rate sheet.",
              "index.html", [ORG]) + nav("home")
     strip = ""
     if BRANDS:
@@ -678,7 +678,7 @@ def index_page():
 <section class="why dark">
   <div class="container why-wrap">
     <div class="why-head">
-      <h2 class="wipe">Why shops and contractors buy from Esan Electric.</h2>
+      <h2 class="wipe">Why shops and contractors buy from Esan Electrical.</h2>
       <figure class="why-photo">{pic("images/stock/sector-builder.jpg", "Builders reviewing plans on site", "(max-width:1024px) 100vw, 40vw")}</figure>
     </div>
     <ol class="why-list">
@@ -724,8 +724,8 @@ FAQ = [
      "No. Rates change with quantity and market conditions, so we quote on request. Fill the enquiry form, call or message us on WhatsApp and we respond within an hour."),
     ("Which products do you sell?",
      "We sell five categories: fans (ceiling, BLDC, exhaust, table and pedestal), wires and cables, LED lighting (bulbs, tubes, downlights and battens), MCB and switchgear (MCBs, MCCBs, RCCBs, isolators and distribution boards), and water heaters."),
-    ("Why does the map show Bose Electrical instead of Esan Electric?",
-     "Bose Electrical is the retail-facing shop at the same premises. Esan Electric operates as the wholesale supply side of the business from that location. The address and directions are the same — walk into Bose Electrical and ask for wholesale enquiries."),
+    ("Why does the map show Bose Electrical instead of Esan Electrical?",
+     "Bose Electrical is the retail-facing shop at the same premises. Esan Electrical operates as the wholesale supply side of the business from that location. The address and directions are the same — walk into Bose Electrical and ask for wholesale enquiries."),
 ]
 
 
@@ -733,8 +733,8 @@ def wholesale_page():
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q,
                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
-    s = head("Our Process: Wholesale Supply for Shops, Dealers & Contractors in Tamil Nadu | Esan Electric",
-             "How to buy fans, wires, LED lighting, MCB switchgear and water heaters wholesale from Esan Electric: who we supply, minimum orders, how to get rates, and delivery within Tamil Nadu.",
+    s = head("Our Process: Wholesale Supply for Shops, Dealers & Contractors in Tamil Nadu | Esan Electrical",
+             "How to buy fans, wires, LED lighting, MCB switchgear and water heaters wholesale from Esan Electrical: who we supply, minimum orders, how to get rates, and delivery within Tamil Nadu.",
              "wholesale.html", ld) + nav("wholesale")
     s += page_hero("How we work", "Our Simple Process",
                    "We tailor our approach to your needs, whether you&#39;re an individual homeowner, a large-scale contractor or a shop owner.")
@@ -797,8 +797,8 @@ def contact_page():
     faq_schema = {"@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q,
                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
-    s = head("Contact Esan Electric Karaikal — Request Wholesale Rates in Puducherry & Tamil Nadu",
-             "Send a wholesale enquiry to Esan Electric in Karaikal for fans, wires, LED lighting, MCB switchgear and water heaters. Call, WhatsApp or use the form. We reply within an hour.",
+    s = head("Contact Esan Electrical Karaikal — Request Wholesale Rates in Puducherry & Tamil Nadu",
+             "Send a wholesale enquiry to Esan Electrical in Karaikal for fans, wires, LED lighting, MCB switchgear and water heaters. Call, WhatsApp or use the form. We reply within an hour.",
              "contact/index.html", [local_biz, faq_schema]) + nav("contact")
     s += page_hero("Contact Us", "Get in Touch",
                    "Tell us what you need and how much. <strong class=\"reply\">We reply within an hour.</strong>")
@@ -841,7 +841,7 @@ def contact_page():
         <p>Fill in your details and we'll get back to you with rates and availability.</p>
         <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" novalidate data-ts-sitekey="{TURNSTILE_SITEKEY}">
           <input type="hidden" name="access_key" value="61e3df01-d077-4877-a8a6-72f1411da4ed"/>
-          <input type="hidden" name="subject" value="New wholesale enquiry — Esan Electric"/>
+          <input type="hidden" name="subject" value="New wholesale enquiry — Esan Electrical"/>
           <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"/>
           <div class="form-row">
             <div class="form-group">
@@ -937,7 +937,7 @@ def contact_page():
 
 
 def not_found_page():
-    s = head("Page not found — Esan Electric", "Page not found.", "404.html", noindex=True) + nav("")
+    s = head("Page not found — Esan Electrical", "Page not found.", "404.html", noindex=True) + nav("")
     s += page_hero("404", "Page not found", "That page doesn't exist. Try one of these instead.")
     s += f'''
 <section class="products-section">

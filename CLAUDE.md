@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Static website for Esan Electric Company, a wholesale electrical supplier in Tamil Nadu, India. No frameworks — vanilla HTML, CSS, and JavaScript.
+Static website for Esan Electrical Company, a wholesale electrical supplier in Tamil Nadu, India. No frameworks — vanilla HTML, CSS, and JavaScript.
 
 ## Build System
 
