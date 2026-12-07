@@ -317,7 +317,6 @@ CARD_PDFS = {
     "surge-protecting-device-spd-legrand":                      f"{PDF_BASE}/Surge-Protecting-Device-SPD-Legrand.pdf",
     "phase-selector-rotary-db-legrand":                         f"{PDF_BASE}/phase-selector-rotary-db-legrand.pdf",
     # heaters
-    "water-heater-venus":                                       f"{PDF_BASE}/water-heater-venus.pdf",
 }
 
 # ── Products: each category lists `types` x `brands`; a card is made for every pair. Groups feed the filter tabs. ──
@@ -557,7 +556,7 @@ def products_page():
   <div class="container">
     <div class="section-head center">
       <span class="docket-eyebrow">Browse by category</span>
-      <h1 class="wipe">Explore our products.</h1>
+      <h1 class="wipe">Explore our products</h1>
     </div>
     <div class="featured-grid">
 {video_grid()}    </div>
