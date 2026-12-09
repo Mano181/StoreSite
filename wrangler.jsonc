@@ -7,6 +7,6 @@
   // Private bucket for quote photos from the contact form (lifecycle rule deletes them after 90 days).
   "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "esan-quote-photos" }],
   // Frontend hostnames whose Turnstile tokens /api/upload accepts. TURNSTILE_SECRET is a Worker secret.
-  "vars": { "TURNSTILE_HOSTNAMES": "esanelectrical.in" },
+  "vars": { "TURNSTILE_HOSTNAMES": "esanelectrical.com,esanelectrical.in" },
   "previews": {}
 }
