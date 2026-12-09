@@ -11,7 +11,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent
 # Set to the real site URL (no trailing slash), e.g. "https://www.example.com", once hosting is chosen.
 # While empty, canonical/og:url, absolute URLs in structured data, sitemap.xml, robots.txt and llms.txt are omitted.
 DOMAIN = "https://esanelectrical.com"
-PDF_BASE = "https://files.esanelectrical.in"  # R2 bucket esan-catalogues (serves byte ranges, so PDFs open page by page)
+PDF_BASE = "https://files.esanelectrical.com"  # R2 bucket esan-catalogues (serves byte ranges, so PDFs open page by page)
 
 def U(path):
     """Output file path -> public URL (Cloudflare Pages): index.html -> /, products/index.html -> /products/, products/fans.html -> /products/fans."""
