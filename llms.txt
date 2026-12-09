@@ -51,12 +51,12 @@ We sell five categories: fans (ceiling, BLDC, exhaust, table and pedestal), wire
 Bose Electrical is the retail-facing shop at the same premises. Esan Electrical operates as the wholesale supply side of the business from that location. The address and directions are the same — walk into Bose Electrical and ask for wholesale enquiries.
 
 ## Pages
-- [/](https://esanelectrical.in/)
-- [/products/](https://esanelectrical.in/products/)
-- [/products/switches](https://esanelectrical.in/products/switches)
-- [/products/wires](https://esanelectrical.in/products/wires)
-- [/products/switchgear](https://esanelectrical.in/products/switchgear)
-- [/products/lighting](https://esanelectrical.in/products/lighting)
-- [/products/fans](https://esanelectrical.in/products/fans)
-- [/products/heaters](https://esanelectrical.in/products/heaters)
-- [/contact/](https://esanelectrical.in/contact/)
+- [/](https://esanelectrical.com/)
+- [/products/](https://esanelectrical.com/products/)
+- [/products/switches](https://esanelectrical.com/products/switches)
+- [/products/wires](https://esanelectrical.com/products/wires)
+- [/products/switchgear](https://esanelectrical.com/products/switchgear)
+- [/products/lighting](https://esanelectrical.com/products/lighting)
+- [/products/fans](https://esanelectrical.com/products/fans)
+- [/products/heaters](https://esanelectrical.com/products/heaters)
+- [/contact/](https://esanelectrical.com/contact/)
