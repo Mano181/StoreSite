@@ -298,6 +298,7 @@ CARD_PDFS = {
     "industrial-lighting-philips":                              f"{PDF_BASE}/Professional-Lightings-Philips.pdf",
     "led-lights-fittings-norwood":                              f"{PDF_BASE}/norwood-led.pdf",
     "led-lighting-panasonic":                                   f"{PDF_BASE}/panasonic-led-lighting.pdf",
+    "standard-lighting-ensol":                                  f"{PDF_BASE}/Ensol-Standard-Lights.pdf",
     # switches
     "allzy-legrand":                                            f"{PDF_BASE}/allzy-legrand.pdf",
     "myrius-legrand":                                           f"{PDF_BASE}/myrius-legrand.pdf",
@@ -353,6 +354,7 @@ CATS = {
             ("All",  "Industrial Lighting", "images/Products/covers/philips-lighting-industrial.jpg", ["Philips"]),
             ("All",  "LED Lights &amp; Fittings", "images/Products/covers/norwood-led-01.jpg", ["Norwood"]),
             ("All",  "LED Lighting", "images/Products/covers/panasonic-led-01.jpg", ["Panasonic"]),
+            ("All",  "Standard Lighting", "images/Products/covers/ensol-standard-lights.jpg", ["Ensol"]),
         ],
         "brands": [],
     },
